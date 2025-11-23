@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Problems Polygamy Vs. Monogamy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Styles */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff6b6b, #ff9e7d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Homepage Styles */
+        .homepage {
+            min-height: 100vh;
+            padding: 80px 20px 20px;
+            display: none;
+        }
+
+        .homepage.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #ff6b6b, #ff9e7d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            color: #ddd;
+        }
+
+        /* Scenario Card Styles */
+        .scenarios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 30px;
+        }
+
+        .scenario-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .scenario-title {
+            color: #ff6b6b;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scenario-title:hover {
+            color: #ff9e7d;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.7);
+        }
+
+        .choices-container {
+            margin-top: 20px;
+        }
+
+        .choice {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .choice.playing {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+        }
+
+        .choice-letter {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            background: rgba(255, 107, 107, 0.2);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .choice-text {
+            display: inline-block;
+            width: calc(100% - 40px);
+        }
+
+        /* Visual Effects */
+        .glow-image {
+            filter: saturate(1.2);
+            transition: filter 2s ease;
+        }
+
+        .glow-image:hover {
+            filter: saturate(1.5) brightness(1.2);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Homepage Specific Styles */
+        /* 1. Interactive Digital Artist Portfolio */
+        .artist-portfolio .scenarios-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .artist-portfolio .scenario-card {
+            width: 300px;
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .artist-portfolio .scenario-card:hover {
+            transform: rotateY(10deg) rotateX(10deg);
+        }
+
+        /* 2. SaaS Product Landing Page */
+        .saas-landing {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .saas-landing .page-title {
+            font-size: 4rem;
+        }
+
+        .saas-landing .scenario-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 3. Parallax Scrolling "Storytelling" Homepage */
+        .parallax-homepage {
+            background-attachment: fixed;
+            background-image: url('https://picsum.photos/seed/love/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .parallax-homepage .container {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        /* 4. Data-Driven News Dashboard */
+        .news-dashboard .scenarios-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .news-dashboard .scenario-card {
+            height: 300px;
+            overflow-y: auto;
+        }
+
+        /* 5. 3D Product Showcase */
+        .product-showcase .scenario-card {
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .product-showcase .scenario-card:hover {
+            transform: rotateY(15deg);
+        }
+
+        /* 6. WebGL Particle System Background */
+        .particle-bg {
+            position: relative;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* 7. AI-Powered Chatbot Interface */
+        .chatbot-interface .scenarios-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .chatbot-interface .scenario-card {
+            border-radius: 20px 20px 0 20px;
+        }
+
+        /* 8. Collaborative Online Whiteboard */
+        .whiteboard {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .whiteboard .page-title {
+            color: #333;
+        }
+
+        .whiteboard .scenario-card {
+            background: #fff;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 9. Immersive Audio-Visual Experience */
+        .audio-visual {
+            background: linear-gradient(45deg, #1a1a2e, #e94560);
+        }
+
+        .audio-visual .scenario-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 10. E-commerce with Advanced Filtering */
+        .ecommerce .scenarios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+
+        .ecommerce .scenario-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ecommerce .scenario-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .ecommerce .scenario-card:hover::before {
+            left: 100%;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            margin-top: 50px;
+        }
+
+        /* Voice Control Panel */
+        .voice-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .voice-controls:hover {
+            transform: scale(1.1);
+            background: rgba(255, 107, 107, 0.7);
+        }
+
+        .voice-icon {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .scenarios-container {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Polygamy vs Monogamy</div>
+            <div class="nav-links">
+                <a href="#" class="nav-link" data-page="artist-portfolio">Artist Portfolio</a>
+                <a href="#" class="nav-link" data-page="saas-landing">SaaS Landing</a>
+                <a href="#" class="nav-link" data-page="parallax-homepage">Parallax Story</a>
+                <a href="#" class="nav-link" data-page="news-dashboard">News Dashboard</a>
+                <a href="#" class="nav-link" data-page="product-showcase">3D Showcase</a>
+                <a href="#" class="nav-link" data-page="particle-bg">Particle BG</a>
+                <a href="#" class="nav-link" data-page="chatbot-interface">Chatbot</a>
+                <a href="#" class="nav-link" data-page="whiteboard">Whiteboard</a>
+                <a href="#" class="nav-link" data-page="audio-visual">Audio Visual</a>
+                <a href="#" class="nav-link" data-page="ecommerce">E-commerce</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Interactive Digital Artist Portfolio -->
+    <section id="artist-portfolio" class="homepage artist-portfolio active">
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">Interactive Digital Artist Portfolio</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SaaS Product Landing Page with Live Demo -->
+    <section id="saas-landing" class="homepage saas-landing">
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">SaaS Product Landing Page with Live Demo</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Parallax Scrolling "Storytelling" Homepage -->
+    <section id="parallax-homepage" class="homepage parallax-homepage">
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">Parallax Scrolling "Storytelling" Homepage</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Data-Driven News Dashboard -->
+    <section id="news-dashboard" class="homepage news-dashboard">
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">Data-Driven News Dashboard</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 3D Product Showcase -->
+    <section id="product-showcase" class="homepage product-showcase">
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">3D Product Showcase</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. WebGL Particle System Background -->
+    <section id="particle-bg" class="homepage particle-bg">
+        <canvas id="particle-canvas"></canvas>
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">WebGL Particle System Background</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. AI-Powered Chatbot Interface -->
+    <section id="chatbot-interface" class="homepage chatbot-interface">
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">AI-Powered Chatbot Interface</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Collaborative Online Whiteboard -->
+    <section id="whiteboard" class="homepage whiteboard">
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">Collaborative Online Whiteboard</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Immersive Audio-Visual Experience -->
+    <section id="audio-visual" class="homepage audio-visual">
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">Immersive Audio-Visual Experience</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. E-commerce with Advanced Filtering and "Quick View" -->
+    <section id="ecommerce" class="homepage ecommerce">
+        <div class="container">
+            <h1 class="page-title">Math Problems Polygamy Vs. Monogamy</h1>
+            <p class="page-subtitle">E-commerce with Advanced Filtering and "Quick View"</p>
+            <div class="scenarios-container">
+                <!-- Scenarios will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Math Problems Polygamy Vs. Monogamy. All rights reserved.</p>
+    </footer>
+
+    <div class="voice-controls" id="voiceToggle">
+        <svg class="voice-icon" viewBox="0 0 24 24">
+            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+            <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+        </svg>
+    </div>
+
+    <script>
+        // All scenarios data
+        const scenarios = [
+            {
+                title: "Nakipagbreak siya in the first place. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Nakipagbreak siya sa adultery." },
+                    { letter: "b", text: "Hanap ako concubinage safe ang isla. Damihin na mga kabit. Kapag taken si ex sila tanga hindi tayo." }
+                ]
+            },
+            {
+                title: "Friends ko sila pero may third party na mga yun. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Wag makipagbreak sa kanila." },
+                    { letter: "b", text: "I-break sila isa-isa. Kapag ang babae monogamous lahat ibre-break ang loyal polygamy lahat walang harang." }
+                ]
+            },
+            {
+                title: "Kakausapin mo pa yung mga jowas mong taken na sa boyfriends nila. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Oo may forever si tanga." },
+                    { letter: "b", text: "Walang forever wag kausapin. Lahat focus sila sayo. Kung may iba yan sila tanga kaya damihin natin jowa." }
+                ]
+            },
+            {
+                title: "Gusto mo pakasalan yung the one kahit ayaw nya sa polyamory. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Wag sya magcheat pero may iba." },
+                    { letter: "b", text: "Cheat narin ako pakasalan silang lahat. Kapag isang kaibigan isang jowa lahat sila makikipagbreak sayo. Pero kung walang break lahat single safe at loyal." }
+                ]
+            },
+            {
+                title: "Ayaw nyang makipagkaibigan ako sa iba kasi selosa sya. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Pansinin mo sya na may third party." },
+                    { letter: "b", text: "Wag pansinin ang selosa jowain mo na sila. Kung hindi pa huli ang lahat. Jowain mo na sila kung ayaw maagaw isla sila ni adultery." }
+                ]
+            },
+            {
+                title: "Yung mga crushes mo sad to say may boyfriends na mga yun. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Ayoko na sa monogamy." },
+                    { letter: "b", text: "Polygamy law na tayo. Kapag si the one lahat break. Sila tanga hindi ko mahal 1 is to 1. Mahal ko sila yun. Ang single safe." }
+                ]
+            },
+            {
+                title: "Si ex bumalik kahit ayaw nya sa 1 is to 1. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Break sila isa-isa." },
+                    { letter: "b", text: "Wag i-break ang pagmamay-ari ko na. Kapag lahat jowa mo na. Sila nayun lahat sila akin." }
+                ]
+            },
+            {
+                title: "Nakipagdate ka sa online monogamous. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Makikipagbreak yan ulit." },
+                    { letter: "b", text: "Damihin mo na polyamory online. Kung ang monogamous cheater online. Polyamory lahat single walang sabit." }
+                ]
+            },
+            {
+                title: "F2F hindi sya imbitado isa lang pwede. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Isa lang landiin." },
+                    { letter: "b", text: "Lahat lalandiin. Kung hindi mag-work yung isa damihin mo na lahat." }
+                ]
+            },
+            {
+                title: "Galit siya sa the one. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Wag balikan ang monogamy." },
+                    { letter: "b", text: "Balikan ang polyamory iwan monogamy. Kung hindi ka mahal ng isa. Maraming nagmamahal sayo sa kasal silang lahat sayo." }
+                ]
+            },
+            {
+                title: "Nabisto akong nambababae. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi ko kasalanan yun." },
+                    { letter: "b", text: "Kasalanan nila yun. Kung lahat adultery lahatin mo na concubinage para pag nanlalaki sila. Hindi ko na sila mahal. Sa kanila na sorry sa ex na may third party." }
+                ]
+            },
+            {
+                title: "Galit sya sakin ayaw nya na sakin. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi ka mahal ni monogamy." },
+                    { letter: "b", text: "The more the merrier. Kung lagi sya single. Damihin mo na girlfriends mo." }
+                ]
+            },
+            {
+                title: "Mahal ka nga nya. Hindi kayo break. Pero naging sila ni bff. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hirap magmove on." },
+                    { letter: "b", text: "Sila maghabol wasak sila. May lamat na e. Dapat ex na yung may iba. Kasi pag adultery kung hindi ako focus nyan. Mahal ko sila. Iwan yung ibang isla para walang cheat." }
+                ]
+            },
+            {
+                title: "Nag-away kayo. Binigay mo lahat sa isa. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Wag kang tanga." },
+                    { letter: "b", text: "Damihin mo na lahat ng shares is caring. Parang si King Solomon lahat iikutin ko na walang ex vs. bago." }
+                ]
+            },
+            {
+                title: "Ayaw isabatas ang Polygamy Bill dito sa Pilipinas. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Sila tanga 1 is to 1 adultery hell." },
+                    { letter: "b", text: "Isabatas Polygamy law ngayon din. Kung maiwan ang isa. Maiwan ang lahat. Kung kasalanan ng isa. Kasalanan ng lahat. Kung lahat aking isla lahat walang maiiwan. Walang harang walang kasalanan na hindi nabubunyag." }
+                ]
+            },
+            {
+                title: "Hindi ka ba napapagod damihin ang mga jowa mo. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Broken kasi isa lang." },
+                    { letter: "b", text: "Damihin natin yan. Walang mapapagod. Lahat hindi broken. Lahat ng single loyal na sakin. Tama sinabi nila ang monogamy ay adultery pero ang polygamy law ay concubinage lahat nakakausap walang harang mahal ko sila basta single safe." }
+                ]
+            },
+            {
+                title: "Ayaw nya balansehin ang 1 is to 1 sa gc conversations. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Kung ayaw edi huwag." },
+                    { letter: "b", text: "Magsorry ka lahat imbitado. Sila matuto sa pasensya sila mag-ayos kung mahal tayo nyan. Lahat kakausapin kapag isa lang focus. Sya tanga bahala sila." }
+                ]
+            },
+            {
+                title: "May rebound asawa na mga ex wives mo. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Mahal ko si adultery." },
+                    { letter: "b", text: "Mahal ko si polygamy. Kung nakatali na sa iba ang mga exes mo. Cheat ka narin. Para kapag divorce ulit mga yun. Wag mo na mahalin yan. Break na tayo. Mahal ko sila." }
+                ]
+            },
+            {
+                title: "Sharing is caring. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Ibigay lahat sa isa lang." },
+                    { letter: "b", text: "Wag ibigay lahat 50/50 lang. Kung may gusto sila sa atin. Sila mag-take ng risk. Kung may umaligid man. Lahat sila isla ko. Ibusted yung ibang harang lahat single. Mahal nila ako." }
+                ]
+            },
+            {
+                title: "Cheat sya. ~ red flag",
+                choices: [
+                    { letter: "a", text: "May harang na e." },
+                    { letter: "b", text: "Cheat narin ako sa kanila. Damihin mo na jowa mo. Kung may third party involved. Kasalanan nila. Mahal ko yung iba sa party." }
+                ]
+            },
+            {
+                title: "Nag i-love you ako sa kanila pero ayaw nya. Gusto nya isa lang. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Ang tanga mo naman." },
+                    { letter: "b", text: "Hindi selosa ang marami. Nakakasira ng friendship yung selosa kaya damihan mo na jowa mo." }
+                ]
+            },
+            {
+                title: "Hirap move on isa lang. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Pakasalan si adultery na may harang delikado." },
+                    { letter: "b", text: "Pakasalan lahat concubinage single safe. Mas healthy pakasalan lahat ng walang sabit. Kung walang kawawang isla yung focus hindi lumalaki kasalanan ng partners mo." }
+                ]
+            },
+            {
+                title: "Lahat ng friends mo may gusto sa mga ex mo. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi ko sila iiwan." },
+                    { letter: "b", text: "Hanap ako maraming isla. Yari sila kung may third party involved sila tanga. Hindi ko na mahal mga yun. Mahal ko sila." }
+                ]
+            },
+            {
+                title: "Mahal ko sila vs. Mahal kita. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi ka mahal ng mga yun." },
+                    { letter: "b", text: "Mambabae ka na kasi habambuhay. Dadagdag lang mga kasalanan nila sayo. Kung ayaw mo mambabae. Manlalaki nayan. Damihin mo jowa mo wala kang talo dun." }
+                ]
+            },
+            {
+                title: "Ayaw nya marami. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Focus sa isa talo ka diyan." },
+                    { letter: "b", text: "Marami balanse matibay. Kung mahal tayo nyan sila maghabol. Walang harang. Sila nayung the one para hindi sila tanga. Lahat sila akin na." }
+                ]
+            },
+            {
+                title: "Damihin mo na kasi casino mo. ~ red flag",
+                choices: [
+                    { letter: "a", text: "May third party." },
+                    { letter: "b", text: "Mahal ko sila yun ang totoo. Ang tunay na nagmamahal ay nagsasabi ng totoo hindi nangangalunya. Nagpaparami ng kabit loyal. Para si ex na may third party wasak. Hindi sya imbitado." }
+                ]
+            },
+            {
+                title: "Ang tanga isa hindi balanse. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hinabol mo pa kasi." },
+                    { letter: "b", text: "Sila maghabol single mga yun e. Basta lahat single ligawan lahat akin safe lahat walang apektadong ibang isla." }
+                ]
+            },
+            {
+                title: "Handa mo puso mo oo o ayaw. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Binusted break tapos isa lang." },
+                    { letter: "b", text: "Damihan natin jowa natin. Kapag tanga yung isa. Damihan natin yan. Mahal ko sila matibay. Busted yung mahal kita. Ang tawag sa kanya tanga." }
+                ]
+            },
+            {
+                title: "Polyamory online ka makipagdate. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Wag monogamy kasi ex may third party yan." },
+                    { letter: "b", text: "Lahat polygamy lahat loyal walang harang. Lahat polygamy loyal lahat focus sa isa. Kung isa lang imbitado tanga sya may third party nayan." }
+                ]
+            },
+            {
+                title: "Pano kalimutan, iwan, palitan ang taong mahal mo na napunta sa iba. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Palayain ang close relationship." },
+                    { letter: "b", text: "Buksan ang open relationship. Kung 1 is to 1 nanlalaki kasi hindi makamove on. Mabilis makamove on. Kung maraming babaero nagmamahal sayo. Lahat tapat sa isa. Kung isa lang tapat pero may third party si ex sa piling ng iba. Hindi ko mahal ayoko na sa 1 is to 1. Damihin natin jowa natin ngayon. Ang move on maraming jowa. Ang 1 is to 1 luma nayun. Pakasalan lahat ang mga bagong islang darating. They live mahal ko sila ever after. The end of contract. Sana masaya kayong lahat. Mahal nyoko diba. Mahal ko mga asawa ko." }
+                ]
+            },
+            {
+                title: "Hindi ka na mahal ng asawa mo. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Mahal ko asawa ko." },
+                    { letter: "b", text: "Mahal ko mga asawa ko. Kung hindi ka mahal ng asawa mo. Iwan mo yan kasi may third party nayan. Mahal ko mga asawa ko. Basta single lahat safe." }
+                ]
+            },
+            {
+                title: "Divorce papers gusto niya. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Pakasalan si adultery." },
+                    { letter: "b", text: "Pakasalan silang lahat. Kung may third party na. Damihan mo na girlfriends mo." }
+                ]
+            },
+            {
+                title: "Hindi nila ako mahal. Isa lang pwede. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Huwag kaibiganin lahat." },
+                    { letter: "b", text: "Mahal ko mga kaibigan. Pakasalan silang lahat para walang cheating." }
+                ]
+            },
+            {
+                title: "Kinalimot, nang-iwan, may iba. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Iwan ang lahat." },
+                    { letter: "b", text: "Lahat nag-stay. Kung may natira atlis mahal ka nila." }
+                ]
+            },
+            {
+                title: "Toxic ang isa. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Toxic ang lahat." },
+                    { letter: "b", text: "Healthy lahat single safe. Lahat nakakausap. Huwag kausapin ang toxic na may third party." }
+                ]
+            },
+            {
+                title: "Hindi ka niya mahal. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi ka nila mahal isa lang daw." },
+                    { letter: "b", text: "Mahal ka nila lahat sila akin. Pakasalan sila wag pakasalan kung ayaw nya sa 1 is to 1." }
+                ]
+            },
+            {
+                title: "Isa lang daw pwede e. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Mahal ko si ex na may third party." },
+                    { letter: "b", text: "Hindi kita mahal kaya mahal ko sila. Kung ayaw nya sa 1 is to 1 pero may iba damihin natin yan. Damihan natin ating mga kabit." }
+                ]
+            },
+            {
+                title: "Polygamy gusto ko. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi ka nila mahal." },
+                    { letter: "b", text: "Mahal ko sila kaya huwag kang tanga. Bahala na yung konti marami pa naman diyan." }
+                ]
+            },
+            {
+                title: "Ayaw nya na balikan ang the one. Ang tanga sya nakipagbreak. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Wag i-break lahat." },
+                    { letter: "b", text: "Lahat i-brebreak. Hanap pa marami. Basta lahat single walang break para walang tanga sa isla." }
+                ]
+            },
+            {
+                title: "Mahal ko si adultery. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi ko na mahal ang 1 is to 1." },
+                    { letter: "b", text: "Mahal ko mga kabit. Maiwan ang isa dadami yung loyal na mga jowa." }
+                ]
+            },
+            {
+                title: "Gusto nya monogamy lang. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi ka mahal ng ex o the one." },
+                    { letter: "b", text: "Break na tayo. Polygamy lahat safe ayoko sa monogamy kita may harang delikado bisto." }
+                ]
+            },
+            {
+                title: "Isang mahal kaya isang kasal. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hirap ng adultery." },
+                    { letter: "b", text: "File nako divorce papers. Pakasalan silang lahat. Kung isa lang mahal mo. Dadami ex pero kung lahat imbitado walang talo lahat single safe." }
+                ]
+            },
+            {
+                title: "Dadami nga ex mo isa lang pwede e. ~ red flag",
+                choices: [
+                    { letter: "a", text: "May third party na kasi lahat." },
+                    { letter: "b", text: "Jowain mo na silang lahat. Bahala na ang tanga ng break. Break ko mga ayaw sa atin. Mahal ko mga bagong jowas ko." }
+                ]
+            },
+            {
+                title: "Damihin mo na more than friends sa mga GF's mo kung gusto mo ma-save yung friendships to best friends namin. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Agaw isla ni third party." },
+                    { letter: "b", text: "F.O. may iba nayan. Kung ako sayo. Mahal ko sila. Sila nayun pakasalan ang mga concubinage para hindi na pakasalan si adultery." }
+                ]
+            },
+            {
+                title: "Pakasalan ang mga kabit. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Ayaw nila akong pakasalan." },
+                    { letter: "b", text: "Hindi ko na pakakasalan ang monogamy. Kung ayaw nila sa isang isla. Mas mabuti pang damihin nalang mga kabit kaysa sa makasira pa ng relasyon." }
+                ]
+            },
+            {
+                title: "Hindi ibrebreak pero uulitin ulit yung break up. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Kung aayusin e may third party nga." },
+                    { letter: "b", text: "Damihan natin jowa natin. Isang break, single sya, single mother kaya walang forever. Polygamy tactics na tayo. Kung ayaw nya talaga at ganun parin sya break walang forever. Edi walang forever sa monogamy." }
+                ]
+            },
+            {
+                title: "Walang forever sa monogamy. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Magiging tanga ka lang bakit isa lang." },
+                    { letter: "b", text: "Damihin mo na asawa mo wag ka focus sa isa. Dedma lang yung the one mo. Kung isa lang pwede. Kung may iba yan. Ang may forever maraming jowa." }
+                ]
+            },
+            {
+                title: "Nagbreak na sila ng ka-third party ng ex mo. Babalikan mo pa ba si monogamy. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi makamove on pero sila parin." },
+                    { letter: "b", text: "Kahit single mother siya. Wala akong pakielam. Pinutol ko na yung konseptong monogamy. Kaya matuto tayo mangalahati at matuto tayong mambabae. Lahat ng mga kabit loyal. Wag ka stick to one katangahan yan may third party pa sya hanggang rebound. Sila parin ni ex ko hanggang ngayon." }
+                ]
+            },
+            {
+                title: "Mahal ko mga nanays ko pero hindi ko anak ito sa ibang isla. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Huwag silang pakasalan kung hindi ko anak ang mga yan." },
+                    { letter: "b", text: "Malaking kasalanan ang adultery. Pero ang concubinage. Kung anak ko yan sa DNA match at kahawig ang genetics. Isabatas ang polygamy law. Kung mahal ko mga asawa kong nanay hindi sya magpapabuntis sa third party nila." }
+                ]
+            },
+            {
+                title: "Wag banggitin ang pangalan konting away break na tayo. Friends pa ba tayo o hindi na. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Selos kaya break e ayaw ko." },
+                    { letter: "b", text: "Tanggap ko yan friendship over na. Kung hindi tayo close. At hindi nyoko mahal. Mahal ko si Polygamy yung monogamy friendship over na bilog tiyan mo sa ka-third party. Tapos na tayo. Galit ka edi ayoko na. Tapos ang debate." }
+                ]
+            },
+            {
+                title: "Pangit ng break. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Monogamy ang tanga." },
+                    { letter: "b", text: "Polygamy mas better. Punta ka sa casino pick ko yung royal character sila nayun lahat sila akin." }
+                ]
+            },
+            {
+                title: "Nakipagbreak siya sa monogamy. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Monogamy ay adultery." },
+                    { letter: "b", text: "Polygamy ay concubinage. Mahal ko sila kung ayaw nila focus sa isa. Tanga yung mga yun. Damihin natin ating mga kabit." }
+                ]
+            },
+            {
+                title: "Sila lumuhod sila may kasalanan. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Ayaw nila sa the more the merrier." },
+                    { letter: "b", text: "Sila na nakipagbreak ako babalik. Magdusa sya. Mangalahati tayo sa lahat. Kung ayaw nila sa atin edi huwag." }
+                ]
+            },
+            {
+                title: "Basta single lahat walang love triangle. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Lahat sila taken ang tanga nila." },
+                    { letter: "b", text: "Lahat sila taken sakin walang love triangle. Sila maghabol walang harang. Walang kasalanan ang mga kabit ang kasalanan ay adultery dehado ayoko na." }
+                ]
+            },
+            {
+                title: "Polygamy lahat nakakausap. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Monogamy ang drama." },
+                    { letter: "b", text: "Polygamy mas sweeter lahatin nayan. Mahalaga matibay na trust sa lahat. Kung magloko ang isa. Damihin natin mga kabit sa isla. Para pagbumalik si tanga. Bahala sya masaya marami kumplikado kapag isa break hanap ako maraming jowa. Pakasalan silang lahat." }
+                ]
+            },
+            {
+                title: "Mahal ko pa ba kung may boyfriends na sila. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Hindi na." },
+                    { letter: "b", text: "Marami girlfriends single safe. Kasi monogamy tanga may third party nayun. Yung ibang isla single girlfriends damihin mga kabit ok pa yun." }
+                ]
+            },
+            {
+                title: "Hirap kasi nakaharang. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Dadami ex nya pakawalan mo na." },
+                    { letter: "b", text: "Damihin mo na mga kabit. Bisto harang sya tanga. Kaya pakasalan silang lahat." }
+                ]
+            },
+            {
+                title: "Sayang buhay sya lang ba tao sa mundo. ~ red flag",
+                choices: [
+                    { letter: "a", text: "Sya lang walang iba tanga ka na may iba yan." },
+                    { letter: "b", text: "Mahal ko sila. Sila na tao sa mundo mo. Lahat sila focus sayo. Para hindi ka tanga. Kung mahal ka ng mga yun. Lahat concubinage wag pakasalan si adultery sayang buhay mo dun. Mapanganib ex vs. third party." }
+                ]
+            }
+        ];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate all homepage containers with scenarios
+            const homepageContainers = document.querySelectorAll('.scenarios-container');
+            
+            homepageContainers.forEach(container => {
+                scenarios.forEach(scenario => {
+                    const scenarioCard = createScenarioCard(scenario);
+                    container.appendChild(scenarioCard);
+                });
+            });
+
+            // Initialize voice synthesis
+            initializeVoiceSynthesis();
+
+            // Initialize particle background for particle-bg page
+            initializeParticleBackground();
+
+            // Initialize navigation
+            initializeNavigation();
+
+            // Initialize voice controls
+            initializeVoiceControls();
+        });
+
+        // Create scenario card element
+        function createScenarioCard(scenario) {
+            const card = document.createElement('div');
+            card.className = 'scenario-card';
+
+            const title = document.createElement('h3');
+            title.className = 'scenario-title glow-image';
+            title.textContent = scenario.title;
+            title.addEventListener('click', () => speakText(scenario.title));
+
+            card.appendChild(title);
+
+            const choicesContainer = document.createElement('div');
+            choicesContainer.className = 'choices-container';
+
+            scenario.choices.forEach(choice => {
+                const choiceElement = document.createElement('div');
+                choiceElement.className = 'choice glow-image';
+                
+                const letter = document.createElement('span');
+                letter.className = 'choice-letter';
+                letter.textContent = choice.letter;
+                
+                const text = document.createElement('span');
+                text.className = 'choice-text';
+                text.textContent = choice.text;
+                
+                choiceElement.appendChild(letter);
+                choiceElement.appendChild(text);
+                
+                choiceElement.addEventListener('click', () => speakText(`${choice.letter}. ${choice.text}`));
+                
+                choicesContainer.appendChild(choiceElement);
+            });
+
+            card.appendChild(choicesContainer);
+
+            return card;
+        }
+
+        // Initialize voice synthesis
+        function initializeVoiceSynthesis() {
+            if ('speechSynthesis' in window) {
+                // Speech synthesis is supported
+                console.log('Speech synthesis is supported');
+            } else {
+                // Speech synthesis is not supported
+                console.log('Speech synthesis is not supported');
+                // Disable voice controls
+                const voiceToggle = document.getElementById('voiceToggle');
+                voiceToggle.style.display = 'none';
+            }
+        }
+
+        // Speak text function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                // Create a new speech synthesis utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Select a voice
+                const voices = window.speechSynthesis.getVoices();
+                // Find a Filipino or English voice
+                const selectedVoice = voices.find(voice => 
+                    voice.lang.includes('fil') || 
+                    voice.lang.includes('en') || 
+                    voice.name.includes('Filipino') ||
+                    voice.name.includes('English')
+                ) || voices[0];
+                
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+                
+                // Set speech parameters
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                // Add event listeners
+                utterance.onstart = () => {
+                    // Add visual feedback
+                    document.body.classList.add('speaking');
+                };
+                
+                utterance.onend = () => {
+                    // Remove visual feedback
+                    document.body.classList.remove('speaking');
+                };
+                
+                // Speak the text
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Initialize particle background
+        function initializeParticleBackground() {
+            const canvas = document.getElementById('particle-canvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // Particle class
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * 0.5 - 0.25;
+                    this.color = `rgba(255, 107, 107, ${Math.random() * 0.5 + 0.2})`;
+                }
+                
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+                
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            // Create particles
+            const particles = [];
+            const particleCount = 100;
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            
+            // Connect particles
+            function connectParticles() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 100) {
+                            ctx.strokeStyle = `rgba(255, 107, 107, ${0.2 * (1 - distance / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+            
+            // Animation loop
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+                
+                connectParticles();
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+
+        // Initialize navigation
+        function initializeNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const homepages = document.querySelectorAll('.homepage');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const targetPage = link.getAttribute('data-page');
+                    
+                    // Hide all homepages
+                    homepages.forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    
+                    // Show the target homepage
+                    document.getElementById(targetPage).classList.add('active');
+                });
+            });
+        }
+
+        // Initialize voice controls
+        function initializeVoiceControls() {
+            const voiceToggle = document.getElementById('voiceToggle');
+            let voiceEnabled = true;
+            
+            voiceToggle.addEventListener('click', () => {
+                voiceEnabled = !voiceEnabled;
+                
+                if (voiceEnabled) {
+                    voiceToggle.style.background = 'rgba(0, 0, 0, 0.7)';
+                    speakText('Voice enabled');
+                } else {
+                    voiceToggle.style.background = 'rgba(255, 107, 107, 0.7)';
+                    window.speechSynthesis.cancel();
+                }
+            });
+            
+            // Make all clickable elements speak when voice is enabled
+            document.addEventListener('click', (e) => {
+                if (!voiceEnabled) return;
+                
+                const element = e.target;
+                
+                // Check if the clicked element is a scenario title or choice
+                if (element.classList.contains('scenario-title') || element.classList.contains('choice')) {
+                    // The click event is already handled by the element's own event listener
+                    return;
+                }
+                
+                // Check if the clicked element is a nav link
+                if (element.classList.contains('nav-link')) {
+                    speakText(element.textContent);
+                    return;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
